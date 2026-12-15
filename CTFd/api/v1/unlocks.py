@@ -26,6 +26,7 @@ from CTFd.utils.decorators import (
     require_verified_emails,
 )
 from CTFd.utils.helpers.models import build_model_filters
+from CTFd.utils.hints import hint_charges_at_unlock
 from CTFd.utils.modules import can_access_challenge
 from CTFd.utils.user import get_current_user, get_ip, is_admin
 
@@ -168,15 +169,21 @@ class UnlockList(Resource):
                 if not unlock_ids >= prereqs:
                     abort(403)
 
-            # We should use the team's score if in teams mode
-            # user.account gives the appropriate account based on team mode
-            # Use get_score with admin to get the account's full score value
-            if target.cost > user.account.get_score(admin=True):
-                return (
-                    {
-                        "success": False,
-                        "errors": {
-                            "score": "You do not have enough points to unlock this hint"
+            # A hint charged at solve time must neither require points nor deduct them
+            # right now; a hint charged at unlock keeps the stock behaviour.
+            charge_at_unlock = hint_charges_at_unlock(target)
+
+            if charge_at_unlock:
+                # We should use the team's score if in teams mode
+                # user.account gives the appropriate account based on team mode
+                # Use get_score with admin to get the account's full score value
+                if target.cost > user.account.get_score(admin=True):
+                    return (
+                        {
+                            "success": False,
+                            "errors": {
+                                "score": "You do not have enough points to unlock this hint"
+                            },
                         },
                         400,
                     )

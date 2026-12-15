@@ -1,0 +1,97 @@
+@use "../cab/tokens";
+
+/* Challenge styles
+-------------------------------------------------- */
+
+.challenge-desc {
+  overflow-wrap: anywhere;
+
+  img {
+    max-width: 100%;
+  }
+}
+
+.category-header h3 {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--cab-accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+// Unsolved: dark tile with an accent border, like the sponsor cards of the site.
+// Solved: filled with the button gradient and a check mark.
+.challenge-button {
+  --bs-btn-color: var(--cab-text);
+  --bs-btn-bg: var(--cab-bg);
+  --bs-btn-border-color: var(--cab-accent);
+  --bs-btn-hover-color: var(--cab-text-hover);
+  --bs-btn-hover-bg: var(--cab-bg-secondary);
+  --bs-btn-hover-border-color: var(--cab-accent);
+  --bs-btn-active-color: var(--cab-text-hover);
+  --bs-btn-active-bg: var(--cab-bg-secondary);
+  --bs-btn-active-border-color: var(--cab-accent);
+
+  position: relative;
+  border-radius: var(--cab-radius);
+  box-shadow: 0 8px 24px var(--cab-border);
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 14px rgba(var(--cab-accent-rgb), 0.4);
+  }
+
+  .challenge-inner p {
+    margin-bottom: 0.25rem;
+    font-weight: 700;
+  }
+
+  .challenge-inner span {
+    color: var(--cab-text-secondary);
+  }
+
+  &.challenge-solved {
+    --bs-btn-bg: var(--cab-accent);
+    --bs-btn-hover-bg: var(--cab-accent);
+    --bs-btn-active-bg: var(--cab-accent);
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-border-color: transparent;
+
+    @include tokens.gradient-background;
+
+    transition:
+      --cab-gradient-from 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover,
+    &:focus-visible,
+    &:active {
+      --cab-gradient-from: var(--cab-accent);
+    }
+
+    .challenge-inner span {
+      color: var(--cab-text);
+    }
+
+    &::after {
+      content: "\f00c";
+      position: absolute;
+      top: 0.6rem;
+      right: 0.8rem;
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .challenge-button:hover {
+    transform: none;
+  }
+}

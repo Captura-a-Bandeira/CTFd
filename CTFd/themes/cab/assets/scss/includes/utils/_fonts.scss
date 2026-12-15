@@ -1,0 +1,6 @@
+// Captura a Bandeira uses the system sans-serif font, like capturaabandeira.es.
+// Only the Font Awesome icon fonts are bundled.
+$fa-font-path: "../webfonts";
+@import "~/@fortawesome/fontawesome-free/scss/fontawesome.scss";
+@import "~/@fortawesome/fontawesome-free/scss/solid.scss";
+@import "~/@fortawesome/fontawesome-free/scss/brands.scss";

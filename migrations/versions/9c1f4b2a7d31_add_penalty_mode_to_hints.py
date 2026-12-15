@@ -1,7 +1,7 @@
 """Add penalty_mode to Hints
 
 Revision ID: 9c1f4b2a7d31
-Revises: 48d8250d19bd
+Revises: a3e1c5d7b9f2
 Create Date: 2026-10-23 00:00:00.000000
 
 """
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 # revision identifiers, used by Alembic.
 revision = "9c1f4b2a7d31"
-down_revision = "48d8250d19bd"
+down_revision = "a3e1c5d7b9f2"
 branch_labels = None
 depends_on = None
 

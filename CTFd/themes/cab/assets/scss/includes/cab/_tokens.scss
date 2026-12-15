@@ -1,0 +1,47 @@
+/* Captura a Bandeira design tokens
+   Same names and values as the custom properties of capturaabandeira.es,
+   prefixed with --cab- so they don't clash with Bootstrap's --bs- ones.
+-------------------------------------------------- */
+
+// Resolved by Vite relative to main.scss (assets/img), then bundled into
+// static/assets with a hashed name. Written with interpolation because Vite
+// would otherwise rebase a literal url() relative to this partial's folder.
+$img-path: "../img" !default;
+$map-image: url("#{$img-path}/mapa_santiago.webp");
+
+// Gradient buttons (.btn-primary, .btn-info, solved challenges) animate only
+// the first colour stop of the gradient on hover. A background-image cannot be
+// transitioned, and swapping it for a background-color made the button go
+// transparent for a moment. Registering the property lets the browser
+// interpolate it as a colour. Without @property support it just switches.
+@property --cab-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #255491;
+}
+
+// Use inside a rule (not in :root), so --cab-gradient-from is read from the
+// element itself and its hover value applies.
+@mixin gradient-background {
+  --cab-gradient-from: var(--cab-button);
+
+  background-color: var(--cab-accent);
+  background-image: linear-gradient(135deg, var(--cab-gradient-from), var(--cab-accent));
+  background-origin: border-box;
+}
+
+:root {
+  --cab-bg: #121318;
+  --cab-bg-secondary: #032340;
+  --cab-button: #255491;
+  --cab-border: #1f2427;
+  --cab-highlight: #8b9fac;
+  --cab-text: #e9e9e9;
+  --cab-text-secondary: #a0aec0;
+  --cab-text-hover: #ffffff;
+  --cab-accent: #0a89a6;
+  --cab-accent-rgb: 10, 137, 166;
+  --cab-header-height: 4rem;
+  --cab-radius: 15px;
+  --cab-map-background: linear-gradient(rgba(0, 0, 0, 0.5), var(--cab-bg)), #{$map-image};
+}

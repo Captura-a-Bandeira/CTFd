@@ -1,0 +1,111 @@
+/* Home page hero, same as the landing of capturaabandeira.es.
+   The markup lives in the "index" page (Admin → Pages); see hero-index.html
+   in the root of this theme.
+
+   The hero fills exactly the screen below the navbar: full width, the map
+   scaled to cover it, and the logo and text sized from the viewport so they
+   grow and shrink with the screen.
+-------------------------------------------------- */
+
+// Width / height of logo_horizontal.svg (viewBox 535.31 × 184.74)
+$logo-ratio: 2.8977;
+
+@keyframes cab-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// page.html wraps the page in a .container; on the home page let it take
+// the whole width, and drop the space CTFd keeps below main for the footer,
+// which goes over the bottom of the hero instead.
+body:has(.cab-hero) {
+  main {
+    margin-bottom: 0;
+
+    > .container {
+      max-width: none;
+      padding: 0;
+    }
+  }
+
+  .footer {
+    z-index: 1;
+  }
+}
+
+.cab-hero {
+  --cab-hero-height: calc(100dvh - var(--cab-header-height));
+
+  width: 100%;
+  min-height: var(--cab-hero-height);
+  // Bottom padding leaves room for the footer line laid over the hero
+  padding: 2rem 1.5rem 4.5rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 2dvh, 1.5rem);
+  text-align: center;
+
+  background: var(--cab-map-background) center / cover no-repeat;
+}
+
+.cab-hero-logo {
+  // As wide as 75% of the screen, but never taller than 45% of the hero,
+  // so the text and buttons always fit on short screens.
+  width: min(75vw, var(--cab-hero-height) * 0.45 * $logo-ratio);
+  height: auto;
+  animation: cab-fade-in-up 3s ease-out;
+}
+
+.cab-hero-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 1rem + 2.5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  text-shadow: 0 0 5px var(--cab-text-hover);
+}
+
+.cab-hero-subtitle {
+  margin: 0;
+  font-size: clamp(1rem, 0.7rem + 0.8vw, 1.6rem);
+  line-height: 1.5em;
+  color: var(--cab-text-secondary);
+}
+
+.cab-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: clamp(0.5rem, 2dvh, 1.5rem);
+
+  .btn {
+    font-size: 1.1rem;
+    padding: 0.8em 1.6em;
+  }
+}
+
+@media (max-width: 768px) {
+  .cab-hero-logo {
+    width: min(100%, var(--cab-hero-height) * 0.45 * $logo-ratio);
+  }
+
+  .cab-hero-actions {
+    gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cab-hero-logo {
+    animation: none;
+  }
+}

@@ -1,0 +1,254 @@
+@use "tokens";
+
+/* Bootstrap components restyled after capturaabandeira.es
+-------------------------------------------------- */
+
+@keyframes cab-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Navbar: dark bar with a thin bottom line, like the site header */
+.cab-navbar {
+  --bs-navbar-color: var(--cab-text);
+  --bs-navbar-hover-color: var(--cab-text-hover);
+  --bs-navbar-active-color: var(--cab-text-hover);
+  --bs-navbar-brand-color: var(--cab-text);
+  --bs-navbar-brand-hover-color: var(--cab-text-hover);
+  // No vertical padding, so the bar is exactly --cab-header-height tall,
+  // the offset main uses to start below it.
+  --bs-navbar-padding-y: 0;
+  --bs-navbar-brand-padding-y: 0;
+
+  min-height: var(--cab-header-height);
+  background: var(--cab-bg);
+  border-bottom: 1px solid var(--cab-border);
+
+  .navbar-brand img {
+    height: 44px;
+    width: auto;
+  }
+
+  .navbar-brand,
+  .nav-link {
+    transition:
+      color 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .cab-navbar .navbar-collapse {
+    padding-bottom: 1rem;
+  }
+}
+
+/* Buttons: gradient for the main action, accent outline for the rest */
+.btn {
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:active,
+  &:disabled,
+  &.disabled {
+    transform: none;
+  }
+}
+
+.btn-primary,
+.btn-info {
+  --bs-btn-color: var(--cab-text);
+  --bs-btn-hover-color: var(--cab-text-hover);
+  --bs-btn-active-color: var(--cab-text-hover);
+  --bs-btn-disabled-color: var(--cab-text);
+  --bs-btn-bg: var(--cab-accent);
+  --bs-btn-hover-bg: var(--cab-accent);
+  --bs-btn-active-bg: var(--cab-accent);
+  --bs-btn-disabled-bg: var(--cab-accent);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-border-color: transparent;
+  --bs-btn-focus-shadow-rgb: var(--cab-accent-rgb);
+
+  @include tokens.gradient-background;
+
+  transition:
+    --cab-gradient-from 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover,
+  &:focus-visible,
+  &:active,
+  &.active {
+    --cab-gradient-from: var(--cab-accent);
+  }
+}
+
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-info {
+  --bs-btn-color: var(--cab-text);
+  --bs-btn-border-color: var(--cab-accent);
+  --bs-btn-hover-color: var(--cab-text-hover);
+  --bs-btn-hover-bg: rgba(var(--cab-accent-rgb), 0.15);
+  --bs-btn-hover-border-color: var(--cab-accent);
+  --bs-btn-active-color: var(--cab-text-hover);
+  --bs-btn-active-bg: var(--cab-accent);
+  --bs-btn-active-border-color: var(--cab-accent);
+  --bs-btn-disabled-color: var(--cab-text-secondary);
+  --bs-btn-disabled-border-color: var(--cab-border);
+  --bs-btn-focus-shadow-rgb: var(--cab-accent-rgb);
+
+  border-width: 2px;
+}
+
+.cab-pulse {
+  animation: cab-pulse 3s ease infinite;
+}
+
+/* Cards, modals and dropdowns: dark surface with a thin accent border */
+.card {
+  --bs-card-bg: var(--cab-bg);
+  --bs-card-border-color: var(--cab-accent);
+  --bs-card-cap-bg: var(--cab-bg-secondary);
+}
+
+.modal-content {
+  --bs-modal-bg: var(--cab-bg);
+  --bs-modal-border-color: var(--cab-accent);
+  --bs-modal-header-border-color: var(--cab-border);
+  --bs-modal-footer-border-color: var(--cab-border);
+  --bs-modal-border-radius: var(--cab-radius);
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.modal-backdrop {
+  --bs-backdrop-opacity: 0.7;
+}
+
+.dropdown-menu {
+  --bs-dropdown-bg: var(--cab-bg);
+  --bs-dropdown-border-color: var(--cab-accent);
+  --bs-dropdown-link-color: var(--cab-text);
+  --bs-dropdown-link-hover-color: var(--cab-text-hover);
+  --bs-dropdown-link-hover-bg: var(--cab-bg-secondary);
+  --bs-dropdown-link-active-bg: var(--cab-accent);
+}
+
+.dropdown-item {
+  cursor: pointer;
+}
+
+/* Forms */
+.form-control,
+.form-select {
+  background-color: var(--cab-bg);
+  border-color: rgba(139, 159, 172, 0.35);
+  color: var(--cab-text);
+
+  &:focus {
+    background-color: var(--cab-bg);
+    border-color: var(--cab-accent);
+    box-shadow: 0 0 0 0.2rem rgba(var(--cab-accent-rgb), 0.25);
+    color: var(--cab-text-hover);
+  }
+
+  &::placeholder {
+    color: var(--cab-text-secondary);
+    opacity: 0.7;
+  }
+}
+
+.form-check-input:checked {
+  background-color: var(--cab-accent);
+  border-color: var(--cab-accent);
+}
+
+/* Tabs (challenge modal, settings) */
+.nav-tabs {
+  --bs-nav-tabs-border-color: var(--cab-border);
+  --bs-nav-tabs-link-hover-border-color: transparent;
+  --bs-nav-tabs-link-active-color: var(--cab-text-hover);
+  --bs-nav-tabs-link-active-bg: transparent;
+  --bs-nav-tabs-link-active-border-color: transparent;
+  --bs-nav-link-color: var(--cab-text-secondary);
+  --bs-nav-link-hover-color: var(--cab-text-hover);
+
+  .nav-link.active {
+    border-bottom: 2px solid var(--cab-accent);
+    font-weight: 700;
+  }
+}
+
+.nav-pills {
+  --bs-nav-pills-link-active-bg: var(--cab-accent);
+  --bs-nav-pills-border-radius: var(--cab-radius);
+  --bs-nav-link-color: var(--cab-text);
+  --bs-nav-link-hover-color: var(--cab-text-hover);
+}
+
+/* Tables (scoreboard, users, teams) */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--cab-text);
+  --bs-table-border-color: var(--cab-border);
+  --bs-table-striped-bg: rgba(3, 35, 64, 0.35);
+  --bs-table-hover-bg: rgba(var(--cab-accent-rgb), 0.1);
+  --bs-table-hover-color: var(--cab-text-hover);
+
+  > thead {
+    border-bottom: 2px solid var(--cab-accent);
+
+    th {
+      color: var(--cab-text-secondary);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  }
+}
+
+/* Pagination */
+.pagination {
+  --bs-pagination-bg: transparent;
+  --bs-pagination-color: var(--cab-text);
+  --bs-pagination-border-color: var(--cab-border);
+  --bs-pagination-hover-bg: var(--cab-bg-secondary);
+  --bs-pagination-hover-color: var(--cab-text-hover);
+  --bs-pagination-hover-border-color: var(--cab-accent);
+  --bs-pagination-focus-box-shadow: 0 0 0 0.2rem rgba(var(--cab-accent-rgb), 0.25);
+  --bs-pagination-active-bg: var(--cab-accent);
+  --bs-pagination-active-border-color: var(--cab-accent);
+  --bs-pagination-disabled-bg: transparent;
+  --bs-pagination-disabled-border-color: var(--cab-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover,
+  .cab-navbar .navbar-brand:hover,
+  .cab-navbar .nav-link:hover {
+    transform: none;
+  }
+
+  .cab-pulse {
+    animation: none;
+  }
+}

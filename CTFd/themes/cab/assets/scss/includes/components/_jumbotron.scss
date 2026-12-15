@@ -1,0 +1,33 @@
+/* Jumbotron styles
+   Page header of every section, over the same map as the home hero.
+-------------------------------------------------- */
+
+// Move down content because we have a fixed navbar
+main {
+  padding-top: var(--cab-header-height);
+}
+
+.jumbotron {
+  padding: 2.5rem 1rem;
+  margin-bottom: 2rem;
+  text-align: center;
+
+  // Show the band of the map below the location pin, which the home hero
+  // keeps hidden behind the logo.
+  background: var(--cab-map-background) center 75% / cover no-repeat;
+  border-bottom: 1px solid var(--cab-border);
+  color: var(--cab-text);
+
+  h1 {
+    margin: 0;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-shadow: 0 0 5px var(--cab-text-hover);
+  }
+}
+
+@media (min-width: 576px) {
+  .jumbotron {
+    padding: 4rem 2rem;
+  }
+}

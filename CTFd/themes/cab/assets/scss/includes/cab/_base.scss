@@ -1,0 +1,72 @@
+/* Global look: page background, headings, links, FAQ-style <details>
+-------------------------------------------------- */
+
+html,
+body {
+  background: var(--cab-bg);
+  color: var(--cab-text);
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: var(--cab-accent);
+  color: var(--cab-text-hover);
+}
+
+a {
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.text-muted {
+  color: var(--cab-text-secondary) !important;
+}
+
+// Links inside challenge descriptions must stand out from plain text
+.challenge-desc a {
+  color: var(--cab-text-hover);
+  text-decoration: underline !important;
+  text-decoration-color: var(--cab-accent) !important;
+  text-underline-offset: 3px;
+}
+
+hr {
+  border-color: var(--cab-border);
+  opacity: 1;
+}
+
+// Same accordion as the FAQ of capturaabandeira.es, for custom pages
+details {
+  cursor: pointer;
+  border-bottom: 1px solid var(--cab-accent);
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+
+  summary {
+    font-weight: 700;
+    padding: 1.2rem;
+  }
+
+  p {
+    padding: 0.2rem 2rem 1.5rem;
+    color: var(--cab-text-secondary);
+  }
+}
+
+.footer {
+  color: var(--cab-text-secondary);
+
+  a:hover small {
+    color: var(--cab-text-hover) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  details:hover {
+    transform: none;
+  }
+}
