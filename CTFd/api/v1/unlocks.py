@@ -178,9 +178,8 @@ class UnlockList(Resource):
                         "errors": {
                             "score": "You do not have enough points to unlock this hint"
                         },
-                    },
-                    400,
-                )
+                        400,
+                    )
 
             schema = UnlockSchema()
             response = schema.load(req, session=db.session)
@@ -208,18 +207,20 @@ class UnlockList(Resource):
 
             db.session.add(response.data)
 
-            award_schema = AwardSchema()
-            award = {
-                "user_id": user.id,
-                "team_id": user.team_id,
-                "name": target.name,
-                "description": target.description,
-                "value": (-target.cost),
-                "category": target.category,
-            }
+            if charge_at_unlock:
+                award_schema = AwardSchema()
+                award = {
+                    "user_id": user.id,
+                    "team_id": user.team_id,
+                    "challenge_id": getattr(target, "challenge_id", None),
+                    "name": target.name,
+                    "description": target.description,
+                    "value": (-target.cost),
+                    "category": target.category,
+                }
 
-            award = award_schema.load(award)
-            db.session.add(award.data)
+                award = award_schema.load(award)
+                db.session.add(award.data)
             db.session.commit()
             clear_standings()
 
