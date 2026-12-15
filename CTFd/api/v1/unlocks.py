@@ -26,8 +26,8 @@ from CTFd.utils.decorators import (
     require_verified_emails,
 )
 from CTFd.utils.helpers.models import build_model_filters
-from CTFd.utils.hints import hint_charges_at_unlock
-from CTFd.utils.user import get_current_user, is_admin
+from CTFd.utils.modules import can_access_challenge
+from CTFd.utils.user import get_current_user, get_ip, is_admin
 
 unlocks_namespace = Namespace("unlocks", description="Endpoint to retrieve Unlocks")
 
@@ -73,9 +73,12 @@ class UnlockList(Resource):
             "type": (str, None),
             "q": (str, None),
             "field": (
-                RawEnum("UnlockFields", {"target": "target", "type": "type"}),
+                RawEnum(
+                    "UnlockFields", {"target": "target", "type": "type", "ip": "ip"}
+                ),
                 None,
             ),
+            "ip": (str, None),
         },
         location="query",
     )
@@ -140,6 +143,9 @@ class UnlockList(Resource):
             if challenge.state in ("hidden", "locked"):
                 abort(404)
 
+            if not can_access_challenge(challenge, user):
+                abort(404)
+
             if challenge.requirements:
                 requirements = challenge.requirements.get("prerequisites", [])
                 all_challenge_ids = {
@@ -162,21 +168,15 @@ class UnlockList(Resource):
                 if not unlock_ids >= prereqs:
                     abort(403)
 
-            # A hint charged at solve time must neither require points nor deduct them
-            # right now; a hint charged at unlock keeps the stock behaviour.
-            charge_at_unlock = hint_charges_at_unlock(target)
-
-            if charge_at_unlock:
-                # We should use the team's score if in teams mode
-                # user.account gives the appropriate account based on team mode
-                # Use get_score with admin to get the account's full score value
-                if target.cost > user.account.get_score(admin=True):
-                    return (
-                        {
-                            "success": False,
-                            "errors": {
-                                "score": "You do not have enough points to unlock this hint"
-                            },
+            # We should use the team's score if in teams mode
+            # user.account gives the appropriate account based on team mode
+            # Use get_score with admin to get the account's full score value
+            if target.cost > user.account.get_score(admin=True):
+                return (
+                    {
+                        "success": False,
+                        "errors": {
+                            "score": "You do not have enough points to unlock this hint"
                         },
                         400,
                     )
@@ -186,6 +186,8 @@ class UnlockList(Resource):
 
             if response.errors:
                 return {"success": False, "errors": response.errors}, 400
+
+            response.data.ip = get_ip(req=request)
 
             # Search for an existing unlock that matches the target and type
             # And matches either the requesting user id or the requesting team id
@@ -246,6 +248,8 @@ class UnlockList(Resource):
 
             if response.errors:
                 return {"success": False, "errors": response.errors}, 400
+
+            response.data.ip = get_ip(req=request)
 
             # Search for an existing unlock that matches the target and type
             # And matches either the requesting user id or the requesting team id
